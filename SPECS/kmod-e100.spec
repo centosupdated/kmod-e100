@@ -21,7 +21,7 @@
 
 Name:             kmod-%{pkg}
 Version:          4.18.0.221
-Release:          1%{?dist}
+Release:          2%{?dist}
 Summary:          Intel(R) PRO/100 Ethernet (%{pkg}) driver
 
 License:          GPLv2
@@ -31,7 +31,7 @@ Source0:          %{pkg}-%{driver_version}.tar.xz
 Patch1:           0001-e100-fix-length-calculation-in-e100_get_regs_len.patch
 Patch2:           0002-e100-fix-buffer-overrun-in-e100_get_regs.patch
 
-ExclusiveArch:    x86_64
+ExclusiveArch:    x86_64 aarch64 ppc64le
 
 BuildRequires:    elfutils-libelf-devel
 BuildRequires:    gcc
@@ -127,6 +127,9 @@ fi
 
 
 %changelog
+* Sat Jan 22 2022 Peter Georg <peter.georg@physik.uni-regensburg.de> - 4.18.0.221-2
+- Enable aarch64 and ppc64le
+
 * Tue Jan 18 2022 Kmods SIG <sig-kmods@centosproject.org> - 4.18.0.221-1
 - Use EL kernel source and versioning
 - kABI tracking kmod package (kernel >= 4.18.0-348.el8)
